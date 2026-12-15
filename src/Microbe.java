@@ -66,6 +66,10 @@ public class Microbe {
         return generation;
     }
 
+    public boolean isAlive() {
+        return alive;
+    }
+
 
     public boolean setName(String name){
         if(name == null || name.isBlank()){
@@ -76,7 +80,7 @@ public class Microbe {
         return true;
     }
 
-    public boolean setSixe(double size){
+    public boolean setSize(double size){
         if(!(size >=0.5 && size <=10.0)){
             return false;
 
