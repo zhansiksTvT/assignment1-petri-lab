@@ -17,7 +17,7 @@ public class Microbe {
         }
 
         if(species == null || species.isBlank()){
-            this.species = "anonimus";
+            this.species = "unknown";
         }else {
             this.species = species;
         }
@@ -85,4 +85,72 @@ public class Microbe {
         this.size = size;
         return true;
     }
+
+    public boolean eat(int food){
+        if(alive == false){
+            return false;
+        }
+        if(food<=0){
+            return false;
+        }
+
+        if(food>100 - energy){
+            energy = 100;
+
+        }else{
+            energy = energy + food;
+        }
+        return true;
+
+    }
+
+    public int metabolism(){
+        return (int) Math.ceil(size * 3);
+    }
+
+    public void live(){
+        if(alive == false){
+            return;
+        }
+        energy = energy - metabolism();
+        if(energy <= 0){
+            energy = 0;
+            alive = false;
+        }
+    }
+
+
+    public boolean canDivide(){
+        if(alive && energy >=80){
+            return true;
+        }
+        return false;
+    }
+
+    public Microbe divide(){
+        if(canDivide() == false){
+            return null;
+        }
+
+        energy = energy / 2;
+        String secondName = name + "-g" + (generation + 1);
+        Microbe second = new Microbe(secondName, species, energy, size);
+        second.generation = generation + 1;
+        return second;
+
+    }
+
+    public String toString(){
+        String status;
+        if(alive){
+            status = "alive";
+
+        }
+        else{
+            status = "dead";
+        }
+        return name + "" + species + "gen" + generation + " | energy" + energy + "| size" + size + " | " + status;
+    }
+
+
 }
