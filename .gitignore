@@ -4,4 +4,5 @@
 
 # Java compiled files
 out/
-*.classDS_Store
+*.class
+.DS_Store
